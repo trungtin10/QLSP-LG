@@ -14,6 +14,7 @@ import AdminLayout from "./layouts/AdminLayout";
 import DashboardPage from "./pages/admin/DashboardPage";
 import ProductManagementPage from "./pages/admin/ProductManagementPage";
 import UserManagementPage from "./pages/admin/UserManagementPage";
+import ToolAccountManagementPage from "./pages/admin/ToolAccountManagementPage";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 
 import ScanAssetPage from "./pages/ScanAssetPage";
@@ -92,6 +93,7 @@ function AppMain() {
 
             {/* Quản lý Người dùng & Cập nhật trực tiếp trên MongoDB */}
             <Route path="users" element={<UserManagementPage />} />
+            <Route path="tool-users" element={<ToolAccountManagementPage />} />
 
             <Route
               path="*"

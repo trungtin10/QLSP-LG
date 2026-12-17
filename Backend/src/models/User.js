@@ -1,6 +1,34 @@
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 
+const toolDeviceSchema = new mongoose.Schema(
+    {
+        deviceId: { type: String, required: true, trim: true },
+        deviceName: { type: String, default: "", trim: true },
+        firstSeenAt: { type: Date, default: Date.now },
+        lastSeenAt: { type: Date, default: Date.now },
+    },
+    { _id: false }
+);
+
+const toolSchema = new mongoose.Schema(
+    {
+        enabled: { type: Boolean, default: false },
+        role: {
+            type: String,
+            enum: ["Admin", "ThuKy", "Viewer"],
+            default: "ThuKy",
+        },
+        customerName: { type: String, default: "", trim: true },
+        sanThi: { type: String, default: "", trim: true },
+        expiredAt: { type: Date, default: null },
+        maxDevices: { type: Number, min: 1, default: 1 },
+        devices: { type: [toolDeviceSchema], default: [] },
+        tokenVersion: { type: Number, default: 0, select: false },
+    },
+    { _id: false }
+);
+
 const userSchema = new mongoose.Schema(
     {
         fullName: {
@@ -44,6 +72,10 @@ const userSchema = new mongoose.Schema(
         lastLogin: {
             type: Date,
             default: null,
+        },
+        tool: {
+            type: toolSchema,
+            default: () => ({}),
         },
     },
     {

@@ -12,6 +12,8 @@ services:
         sync: false
       - key: JWT_SECRET
         sync: false
+      - key: TOOL_JWT_SECRET
+        sync: false
       - key: JWT_EXPIRES_IN
         value: 7d
       - key: CLIENT_URL

@@ -12,6 +12,7 @@ import productRoute from "./routes/productRoutes.js";
 import userRoute from "./routes/userRoutes.js";
 import departmentRoute from "./routes/departmentRoutes.js";
 import categoryRoute from "./routes/categoryRoutes.js";
+import toolRoute from "./routes/toolRoutes.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const currentDir = path.dirname(__filename);
@@ -51,6 +52,7 @@ app.use("/api/products", productRoute);
 app.use("/api/users", userRoute);
 app.use("/api/departments", departmentRoute);
 app.use("/api/categories", categoryRoute);
+app.use("/api/tool", toolRoute);
 
 // Endpoint kiểm tra trạng thái API
 app.get("/api/health", (req, res) => {

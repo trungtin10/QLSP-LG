@@ -6,6 +6,7 @@ import {
   LayoutDashboard, 
   Package,
   Users, 
+  KeyRound,
   ShieldCheck, 
   LogOut, 
   Crown, 
@@ -33,6 +34,7 @@ export default function AdminLayout() {
     { label: "Tổng quan Dashboard", path: "/admin/dashboard", icon: LayoutDashboard },
     { label: "Thiết bị & Sản phẩm (QR)", path: "/admin/products", icon: Package },
     { label: "Quản lý Người dùng", path: "/admin/users", icon: Users },
+    { label: "Tài khoản Tool KQSH", path: "/admin/tool-users", icon: KeyRound },
   ];
 
   const handleNavClick = () => {
