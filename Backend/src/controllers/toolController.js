@@ -578,3 +578,33 @@ export const resetToolDevices = async (req, res) => {
         });
     }
 };
+
+// Tài khoản Tool dùng chung collection User với website.
+// Chỉ Superadmin được xóa tài khoản website thường; bảo vệ tài khoản quản trị.
+export const deleteToolUser = async (req, res) => {
+    try {
+        const { id } = req.params;
+        if (req.user?.role !== "superadmin") {
+            return res.status(403).json({ ok: false, message: "Chỉ Superadmin được xóa tài khoản." });
+        }
+        if (!mongoose.isValidObjectId(id)) {
+            return res.status(400).json({ ok: false, message: "ID người dùng không hợp lệ." });
+        }
+        if (String(req.user._id) === String(id).toLowerCase()) {
+            return res.status(400).json({ ok: false, message: "Không thể tự xóa tài khoản của chính mình." });
+        }
+        // Kiểm tra vai trò ngay trong điều kiện xóa để tránh xóa nhầm tài khoản vừa được nâng quyền.
+        const deleted = await User.findOneAndDelete({ _id: id, role: "user" });
+        if (!deleted) {
+            const existing = await User.exists({ _id: id });
+            return res.status(existing ? 403 : 404).json({
+                ok: false,
+                message: existing ? "Không thể xóa tài khoản quản trị website từ trang Tool." : "Không tìm thấy tài khoản cần xóa.",
+            });
+        }
+        return res.status(200).json({ ok: true, message: "Đã xóa tài khoản khỏi hệ thống." });
+    } catch (error) {
+        console.error("Delete Tool user error:", error);
+        return res.status(500).json({ ok: false, message: "Không thể xóa tài khoản Tool." });
+    }
+};

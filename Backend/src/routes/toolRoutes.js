@@ -3,6 +3,7 @@ import rateLimit from "express-rate-limit";
 import {
     changeToolPassword,
     createToolUser,
+    deleteToolUser,
     getToolUsers,
     resetToolDevices,
     toolLogin,
@@ -44,6 +45,7 @@ router.post("/change-password", passwordChangeLimiter, changeToolPassword);
 router.get("/admin/users", protect, authorizeRoles("superadmin", "admin"), getToolUsers);
 router.post("/admin/users", protect, authorizeRoles("superadmin", "admin"), createToolUser);
 router.put("/admin/users/:id", protect, authorizeRoles("superadmin", "admin"), updateToolUser);
+router.delete("/admin/users/:id", protect, authorizeRoles("superadmin"), deleteToolUser);
 router.post(
     "/admin/users/:id/reset-devices",
     protect,

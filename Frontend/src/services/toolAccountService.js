@@ -16,6 +16,11 @@ const toolAccountService = {
     return response.data;
   },
 
+  deleteUser: async (id) => {
+    const response = await api.delete(`/tool/admin/users/${id}`);
+    return response.data;
+  },
+
   resetDevices: async (id) => {
     const response = await api.post(`/tool/admin/users/${id}/reset-devices`);
     return response.data;
